@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-We ran 1 million concurrent tasks through both Java 21 Virtual Threads and Go (Golang) Goroutines. **Go was 4x faster** (0.40s vs 1.68s), but that's only part of the story.
+I ran 1 million concurrent tasks through both Java 21 Virtual Threads and Go (Golang) Goroutines. **Go was 4x faster** (0.40s vs 1.68s), but that's only part of the story.
 
 Find the benchmark code **[here](https://github.com/vineetsarpal/java-to-go)**
 
@@ -12,7 +12,7 @@ Before you schedule that all-hands meeting to announce your rewrite-everything-i
 
 ## The Great Enterprise Dilemma
 
- 2026 is at the door. Your Spring Boot monolith has served you well since 2016, but everyone's talking about Go. The infrastructure team loves it. That startup your competitor acqui-hired uses it. Even your intern suggested it during their first week (classic intern move).
+ 2026 is at the door. Your Spring Boot monolith has served you well since 2016, but everyone's talking about Go. The infrastructure team loves it. That startup your competitor acqui-hired uses it. Even your intern suggested it during their first week.
 
  But should you actually migrate? Let's answer this with data instead of vibes.
 
@@ -20,7 +20,7 @@ Before you schedule that all-hands meeting to announce your rewrite-everything-i
 
 ## The Benchmark Setup
 
-We tested three critical scenarios that mirror real-world enterprise workloads:
+I tested three critical scenarios that mirror real-world enterprise workloads:
 
 ### Scenario 1: Pure Concurrency
 **The Test:** 1 million concurrent tasks with 20ms I/O wait (simulating typical microservice calls)
@@ -101,14 +101,14 @@ We tested three critical scenarios that mirror real-world enterprise workloads:
 
 **What I didn't test:**
 - Real database connections or production workloads
-- Memory usage and garbage collection behavior
+- Memory usage and garbage collection behaviour
 - Actual Spring/Gin framework overhead in realistic scenarios
 
 **Test Environment**:
 - **Hardware:** Mac Mini M4 (Apple Silicon), 10-core CPU, 16GB RAM
 - **OS:** macOS Sequoia 15.6.1
 - **Java:** OpenJDK 21.0.5 with Spring Boot 4.0.0, Virtual Threads enabled
-- **Go:** Go 1.23.0 (toolchain 1.24.2) with Gin 1.11.0
+- **Go:** Go 1.23.0 with Gin 1.11.0
 - **Methodology:** Each test run 5 times with JVM warmed up, results averaged
 
 These are synthetic benchmarks on a single machine. Your real-world results will vary based on workload, infrastructure, and configuration.
@@ -196,7 +196,7 @@ Before you start rewriting your Spring Boot app in Go, consider these factors:
 
 ---
 
-## Our Verdict: A Decision Framework
+## Verdict: A Decision Framework
 
 ### ✅ **Migrate to Go if:**
 

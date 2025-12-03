@@ -62,7 +62,7 @@ Both implementations provide the same endpoints:
 
 - **Hardware:** Mac Mini M4 (Apple Silicon), 10-core CPU, 16GB RAM
 - **Java:** OpenJDK 21.0.5 with Spring Boot 4.0.0
-- **Go:** Go 1.23.0 (toolchain 1.24.2) with Gin 1.11.0
+- **Go:** Go 1.23.0 with Gin 1.11.0
 
 ## License
 
