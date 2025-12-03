@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-We ran 1 million concurrent tasks through both Java 21 Virtual Threads and Go (Golang) Goroutines. **Go was 7x faster** (0.44s vs 3.16s), but that's only part of the story.
+We ran 1 million concurrent tasks through both Java 21 Virtual Threads and Go (Golang) Goroutines. **Go was 4x faster** (0.40s vs 1.68s), but that's only part of the story.
 
 Find the benchmark code **[here](https://github.com/vineetsarpal/java-to-go)**
 
@@ -28,10 +28,10 @@ We tested three critical scenarios that mirror real-world enterprise workloads:
 **Results:**
 | Platform | Time | Tasks/Second |
 |----------|------|--------------|
-| **Go** | 0.44s | 2,294,015 |
-| **Java** | 3.16s | 316,488 |
+| **Go** | 0.40s | 2,508,417 |
+| **Java** | 1.68s | 597,074 |
 
-**Winner:** Go by 7.2x 🏆
+**Winner:** Go by 4.2x 🏆
 
 *Translation:* Go starts goroutines like handing out Halloween candy. Java's executor, even with virtual threads, is more like a bouncer checking IDs.
 
@@ -43,13 +43,13 @@ We tested three critical scenarios that mirror real-world enterprise workloads:
 **Results:**
 | Tasks | Go Time | Java Time | Go Advantage |
 |-------|---------|-----------|--------------|
-| 100K | 0.07s | 0.16s | **2.3x** |
-| 500K | 0.25s | 0.92s | **3.7x** |
-| 1M | 0.43s | 1.64s | **3.8x** |
-| 2M | 0.73s | 3.76s | **5.2x** |
-| 5M | 1.70s | 13.74s | **8.1x** |
+| 100K | 0.10s | 0.25s | **2.5x** |
+| 500K | 0.25s | 0.69s | **2.8x** |
+| 1M | 0.38s | 1.56s | **4.1x** |
+| 2M | 0.73s | 4.12s | **5.6x** |
+| 5M | 1.78s | 15.31s | **8.6x** |
 
-**Key Insight:** As concurrency increases, Go's advantage compounds. At 5 million tasks, Java is bringing a skateboard to a Formula 1 race.
+**Key Insight:** As concurrency increases, Go's advantage compounds. At 5 million tasks, Go's advantage grows to 8.6x.
 
 **Winner:** Go, and it's not even close 🏆
 
@@ -61,12 +61,12 @@ We tested three critical scenarios that mirror real-world enterprise workloads:
 **Results:**
 | I/O Latency | Go Time | Java Time | Go Advantage |
 |-------------|---------|-----------|--------------|
-| 1ms (cache hit) | 0.42s | 1.84s | **4.4x** |
-| 10ms (fast DB) | 0.41s | 1.52s | **3.7x** |
-| 50ms (slow DB) | 0.57s | 1.91s | **3.4x** |
-| 100ms (3rd party API) | 0.77s | 2.02s | **2.6x** |
+| 1ms (cache hit) | 0.33s | 1.53s | **4.6x** |
+| 10ms (fast DB) | 0.34s | 1.62s | **4.8x** |
+| 50ms (slow DB) | 0.56s | 1.55s | **2.8x** |
+| 100ms (3rd party API) | 0.65s | 1.70s | **2.6x** |
 
-**Key Insight:** Go maintains strong performance across all I/O patterns. Java's overhead is more noticeable with faster I/O operations, which suggests the bottleneck is task creation/scheduling rather than I/O waiting.
+**Key Insight:** Go maintains strong performance across all I/O patterns. Interestingly, Go shows its strongest advantage at faster I/O latencies (10ms and under), suggesting Java's overhead is in task creation/scheduling rather than I/O waiting.
 
 **Winner:** Go across the board 🏆
 
@@ -80,7 +80,7 @@ We tested three critical scenarios that mirror real-world enterprise workloads:
 - Mounting/unmounting overhead
 - More abstraction layers = more overhead
 
-### Go goroutines
+### Go Goroutines
 - Direct scheduling by Go runtime
 - Lightweight: ~2KB stack vs Java's heavier structure
 - No mounting/unmounting - goroutines switch instantly
@@ -105,10 +105,10 @@ We tested three critical scenarios that mirror real-world enterprise workloads:
 - Actual Spring/Gin framework overhead in realistic scenarios
 
 **Test Environment**:
-- **Hardware:** Mac Mini M4 (Apple Silicon), 10-core CPU (4P+6E), 16GB RAM
-- **OS:** macOS Sequoia 15.1.1
-- **Java:** OpenJDK 21.0.5 with Spring Boot 3.4.0, Virtual Threads enabled
-- **Go:** Go 1.23.3 with Gin 1.10.0
+- **Hardware:** Mac Mini M4 (Apple Silicon), 10-core CPU, 16GB RAM
+- **OS:** macOS Sequoia 15.6.1
+- **Java:** OpenJDK 21.0.5 with Spring Boot 4.0.0, Virtual Threads enabled
+- **Go:** Go 1.23.0 (toolchain 1.24.2) with Gin 1.11.0
 - **Methodology:** Each test run 5 times with JVM warmed up, results averaged
 
 These are synthetic benchmarks on a single machine. Your real-world results will vary based on workload, infrastructure, and configuration.
@@ -245,15 +245,15 @@ Before you start rewriting your Spring Boot app in Go, consider these factors:
 ## The Numbers Don't Lie, But Context Matters
 
 Yes, Go destroyed Java in our benchmarks:
-- **7x faster** for pure concurrency
-- **8x faster** at extreme scale (5M tasks)
-- **2-4x faster** across all I/O scenarios
+- **4x faster** for pure concurrency (1M tasks)
+- **8.6x faster** at extreme scale (5M tasks)
+- **2.6-4.8x faster** across all I/O scenarios
 
 But here's the thing: **raw performance rarely kills companies. Bad decisions do.**
 
-If your Spring Boot app serves 10,000 RPS with room to spare, that 7x performance boost gets you... exactly nothing. Except maybe bragging rights at the next tech meetup.
+If your Spring Boot app serves 10,000 RPS with room to spare, that 4x performance boost gets you... exactly nothing. Except maybe bragging rights at the next tech meetup.
 
-However, if you're building the next Slack, WhatsApp, or Cloudflare, Go's concurrency model could be the difference between paying for 10 servers or 70. That's when benchmarks become business cases.
+However, if you're building the next Slack, WhatsApp, or Cloudflare, Go's concurrency model could be the difference between paying for 10 servers or 40. That's when benchmarks become business cases.
 
 ---
 

@@ -55,14 +55,14 @@ Both implementations provide the same endpoints:
 
 | Metric | Go | Java | Go Advantage |
 |--------|-----|------|--------------|
-| 1M tasks (20ms I/O) | 0.44s | 3.16s | 7.2x |
-| 5M tasks | 1.70s | 13.74s | 8.1x |
+| 1M tasks (20ms I/O) | 0.40s | 1.68s | 4.2x |
+| 5M tasks | 1.78s | 15.31s | 8.6x |
 
 ## Test Environment
 
 - **Hardware:** Mac Mini M4 (Apple Silicon), 10-core CPU, 16GB RAM
-- **Java:** OpenJDK 21.0.5 with Spring Boot 3.4.0
-- **Go:** Go 1.23.3 with Gin 1.10.0
+- **Java:** OpenJDK 21.0.5 with Spring Boot 4.0.0
+- **Go:** Go 1.23.0 (toolchain 1.24.2) with Gin 1.11.0
 
 ## License
 
